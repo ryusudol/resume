@@ -1,8 +1,7 @@
 % Editable resume content; LaTeX is the source of truth.
-\resumeProjectLine{\href{https://github.com/ryusudol/Centered-Kernel-Alignment}{\resumeEmphasis{PyTorch-CKA}}}{\textit{Python, PyTorch }}
+\resumeProjectLine{\href{https://github.com/ryusudol/Centered-Kernel-Alignment}{\resumeEmphasis{PyTorch-CKA}}}{\textit{Python, PyTorch, pytest, GitHub Actions, Docker}}
 \begin{itemize}
-  \item \resumeEmphasis{AI Explainability}: Built an open-source Python library that compares internal representations across layers of \resumeEmphasis{CNNs} and \resumeEmphasis{LLMs}, addressing slow computation and memory buildup in existing CKA tools.
-  \item \resumeEmphasis{Performance Optimization}: Reduced HSIC trace complexity from \resumeEmphasis{O(B\textsuperscript{3}) }to\resumeEmphasis{ O(B\textsuperscript{2})} per layer pair (B: batch size) by replacing full matrix multiplication with Frobenius inner products, achieving an overall \resumeEmphasis{7.0\ensuremath{\times}} speedup over torch-cka on an RTX PRO 6000 Blackwell GPU.
-  \item \resumeEmphasis{Memory Optimization}: Implemented automatic activation cleanup and forward-hook removal after CKA computation, reducing retained GPU memory by \resumeEmphasis{95.7\%} compared to torch-cka (ResNet-18, batch size 1,000).
-  \item \resumeEmphasis{Deployment \& Maintenance}: Published on PyPI (\resumeEmphasis{\textasciitilde{}400 monthly downloads}) and automated CI testing across Python 3.10\textendash{}3.14.
+  \item Published an open-source PyPI library (\resumeEmphasis{\textasciitilde{}600 monthly downloads}, \resumeEmphasis{9K+ total}) comparing layer representations across CNNs and HuggingFace LLMs, maintained with \resumeEmphasis{100\% pytest coverage} (\textasciitilde{}190 tests) in GitHub Actions across Python 3.10\textendash{}3.14.
+  \item Reduced HSIC trace complexity from \resumeEmphasis{O(B³)} to \resumeEmphasis{O(B²)} per layer pair via vectorized Frobenius inner products with zero GPU\textendash{}CPU sync stalls, achieving a \resumeEmphasis{7.0\ensuremath{\times}} speedup over torch-cka on an RTX PRO 6000 Blackwell GPU.
+  \item Automated forward-hook teardown and per-batch activation cleanup via context-managed lifecycle hooks, cutting retained GPU memory by \resumeEmphasis{95.7\%} (\resumeEmphasis{4.26 GB to 0.18 GB} on ResNet-18, batch size 1,000).
 \end{itemize}
